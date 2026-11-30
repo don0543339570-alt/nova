@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 
     <title>Nova Book Keeping - Ghana</title>
 
@@ -10,9 +10,35 @@
     <link rel="manifest" href="./manifest.json" />
 
     <meta name="theme-color" content="#4F46E5" />
-  </head>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Nova Ghana" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Nova Ghana" />
+    <meta name="msapplication-TileColor" content="#4F46E5" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <link rel="apple-touch-icon" href="./icons/icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="./icons/icon-152x152.png" />
+
+    <meta name="format-detection" content="telephone=no" />
   <body>
     <main class="app">
+      <!-- Install Banner (shown when not installed) -->
+      <div id="installBanner" class="install-banner hidden">
+        <div class="install-banner-content">
+          <span>📲</span>
+          <div>
+            <strong>Install Nova Book Keeping</strong>
+            <p>Add to your home screen for the best experience</p>
+          </div>
+          <button id="installBannerBtn" class="install-banner-btn">Install</button>
+          <button id="dismissBanner" class="install-banner-dismiss">✕</button>
+        </div>
+      </div>
+
       <header class="app-header">
         <div>
           <p class="eyebrow">Offline-first PWA · Ghana</p>

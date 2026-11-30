@@ -566,6 +566,15 @@ function initApp() {
   }
 }
 
+// Check if already installed (standalone mode)
+if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+  // App is installed - hide install prompts
+  const installBanner = document.getElementById('installBanner');
+  const installBtn = document.getElementById('installButton');
+  if (installBanner) installBanner.classList.add('hidden');
+  if (installBtn) installBtn.style.display = 'none';
+}
+
 // PWA Install Prompt
 let deferredPrompt = null;
 
@@ -573,7 +582,34 @@ window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
   
-  // Show install button if it exists
+  // Show install banner
+  const installBanner = document.getElementById('installBanner');
+  const installBannerBtn = document.getElementById('installBannerBtn');
+  const dismissBanner = document.getElementById('dismissBanner');
+  
+  if (installBanner) {
+    installBanner.classList.remove('hidden');
+  }
+  
+  if (installBannerBtn) {
+    installBannerBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log('Install outcome:', outcome);
+        deferredPrompt = null;
+        if (installBanner) installBanner.classList.add('hidden');
+      }
+    });
+  }
+  
+  if (dismissBanner) {
+    dismissBanner.addEventListener('click', () => {
+      if (installBanner) installBanner.classList.add('hidden');
+    });
+  }
+  
+  // Also show install button in header
   const installBtn = document.getElementById('installButton');
   if (installBtn) {
     installBtn.style.display = 'block';
@@ -584,6 +620,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
         console.log('Install outcome:', outcome);
         deferredPrompt = null;
         installBtn.style.display = 'none';
+        if (installBanner) installBanner.classList.add('hidden');
       }
     });
   }
