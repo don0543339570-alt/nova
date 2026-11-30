@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       if (email && password) {
         login(email, password);
-        window.location.href = './index.html';
+        window.location.href = './dashboard.html';
       }
     });
   }
