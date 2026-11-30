@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Nova Book Keeping - Ghana</title>
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <meta name="theme-color" content="#4F46E5" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Offline-first PWA · Ghana</p>
+          <h1>Nova Book Keeping</h1>
+        </div>
+
+        <div class="status-group">
+          <div id="connectionStatus" class="status offline">Offline</div>
+          <div id="syncStatus" class="status sync-idle">Sync idle</div>
+          <button id="installButton" class="install-button hidden" type="button">
+            📲 Install App
+          </button>
+        </div>
+      </header>
+
+      <section class="card summary-card">
+        <p>Today's Balance (GHS)</p>
+        <h2 id="todayTotal">₵0.00</h2>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Add Transaction</h2>
+
+        <form id="transactionForm" class="transaction-form">
+          <input type="hidden" id="editingTransactionId" />
+
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="type">Type</label>
+            <select id="type" required>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Amount (GHS)</label>
+            <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category (Ghana CoA)</label>
+            <select id="category" required>
+              <option value="">Select category</option>
+              <optgroup label="Income">
+                <option value="Sales - Goods">Sales - Goods (410000)</option>
+                <option value="Sales - Services">Sales - Services (410100)</option>
+              </optgroup>
+              <optgroup label="Expenses">
+                <option value="Cost of Goods Sold">Cost of Goods Sold (510000)</option>
+                <option value="General & Admin">General & Admin (610000)</option>
+                <option value="Non-recoverable VAT">Non-recoverable VAT (610100)</option>
+              </optgroup>
+              <optgroup label="Assets">
+                <option value="Trade Receivables">Trade Receivables (110000)</option>
+                <option value="VAT Receivable">VAT/Levies Receivable (130100)</option>
+              </optgroup>
+              <optgroup label="Liabilities">
+                <option value="Trade Payables">Trade Payables (210000)</option>
+                <option value="VAT Payable">VAT/Levies Payable (220100)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="note">Note</label>
+            <input type="text" id="note" placeholder="e.g. Client payment, invoice #123" />
+          </div>
+
+          <div class="form-group">
+            <label for="taxType">Ghana Tax Type</label>
+            <select id="taxType">
+              <option value="none">No Tax</option>
+              <option value="vat20">VAT 20% (Effective: 15% + 2.5% NHIL + 2.5% GETFund)</option>
+              <option value="vat15">VAT 15% (Standard)</option>
+              <option value="nhil25">NHIL 2.5%</option>
+              <option value="getfund25">GETFund 2.5%</option>
+              <option value="zero">Zero Rated (0%)</option>
+              <option value="exempt">Exempt</option>
+            </select>
+          </div>
+
+          <p id="categorySuggestion" class="category-suggestion">
+            Type a note for auto-category detection.
+          </p>
+
+          <div class="form-actions">
+            <button type="submit" id="submitButton" class="primary-button">
+              Add Transaction
+            </button>
+
+            <button type="button" id="cancelEditButton" class="secondary-button hidden">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2 class="section-title">Today's Transactions</h2>
+          <button id="clearTodayButton" class="secondary-button" type="button">
+            Clear Today
+          </button>
+        </div>
+
+        <div id="transactionList" class="transaction-list">
+          <p class="empty-state">No transactions today.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Audit Trail</h2>
+        <div id="auditTrail" class="audit-trail">
+          <p class="empty-state">No audit entries yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="active">
+        <span>🏠</span>
+        <small>Home</small>
+      </a>
+
+      <a href="reports.html">
+        <span>📊</span>
+        <small>Reports</small>
+      </a>
+
+      <a href="budget.html">
+        <span>💰</span>
+        <small>Budget</small>
+      </a>
+
+      <a href="categories.html">
+        <span>🏷️</span>
+        <small>Categories</small>
+      </a>
+
+      <a href="audit.html">
+        <span>📋</span>
+        <small>Audit</small>
+      </a>
+    </nav>
+
+    <script src="./js/db.js"></script>
+    <script src="./js/sync.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/navigation.js"></script>
+  </body>
+</html>

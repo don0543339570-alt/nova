@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Budget - Nova Book Keeping</title>
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <meta name="theme-color" content="#4F46E5" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="page-header">
+        <h1>Budget</h1>
+        <p class="page-description">Set and track monthly budgets</p>
+      </header>
+
+      <section class="card">
+        <form id="budgetForm" class="budget-card">
+          <div class="form-group">
+            <label for="monthlyBudgetInput">Monthly Budget ($)</label>
+            <input type="number" id="monthlyBudgetInput" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <button type="submit" class="primary-button">Save Budget</button>
+        </form>
+
+        <div class="budget-summary">
+          <div class="budget-status">
+            <p>Budget: <strong id="budgetDisplay">$0.00</strong></p>
+            <p>Used: <strong id="budgetUsed">$0.00</strong></p>
+            <p>Remaining: <strong id="budgetRemaining">$0.00</strong></p>
+            <p id="budgetStatus">Budget not set</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html">
+        <span>🏠</span>
+        <small>Home</small>
+      </a>
+      <a href="reports.html">
+        <span>📊</span>
+        <small>Reports</small>
+      </a>
+      <a href="budget.html" class="active">
+        <span>💰</span>
+        <small>Budget</small>
+      </a>
+      <a href="categories.html">
+        <span>🏷️</span>
+        <small>Categories</small>
+      </a>
+      <a href="audit.html">
+        <span>📋</span>
+        <small>Audit</small>
+      </a>
+    </nav>
+
+    <script src="./js/db.js"></script>
+    <script src="./js/sync.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/navigation.js"></script>
+  </body>
+</html>
